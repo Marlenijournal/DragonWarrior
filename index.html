@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dragon Warrior - Pusat Pelatihan Bela Diri Terbaik. Muay Thai, Boxing, Jiujitsu, Judo, Krav Maga.">
+    <title>Dragon Warrior - Martial Arts Academy</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            safelist: [
+                'bg-dragon-red/20', 'bg-dragon-red/10', 'bg-dragon-red/5',
+                'bg-dragon-blue-light/20', 'bg-dragon-blue-light/10', 'bg-dragon-blue-light/5',
+                'text-dragon-red', 'text-dragon-blue-light',
+                'border-dragon-red/30', 'border-dragon-blue-light/30',
+                'hover:border-dragon-red/30', 'hover:border-dragon-blue-light/30',
+                'hover:bg-dragon-red/5', 'hover:bg-dragon-blue-light/5',
+                'hover:border-pink-500/30', 'hover:bg-pink-500/5',
+                'hover:border-green-500/30', 'hover:bg-green-500/5',
+                'hover:border-gray-400/30', 'hover:bg-gray-400/5',
+                'hover:border-cyan-400/30', 'hover:bg-cyan-400/5',
+                'hover:border-red-500/30', 'hover:bg-red-500/5',
+                'from-purple-600', 'to-pink-500',
+                'from-green-500', 'to-green-600',
+                'from-gray-700', 'to-gray-900', 'via-pink-500', 'to-cyan-400',
+                'from-red-600', 'to-red-700',
+                'from-gray-900',
+            ],
+            theme: {
+                extend: {
+                    colors: {
+                        dragon: {
+                            red: '#DC2626',
+                            'red-dark': '#991B1B',
+                            'red-glow': '#EF4444',
+                            blue: '#1E3A5F',
+                            'blue-dark': '#0F1D30',
+                            'blue-light': '#2563EB',
+                            black: '#0A0A0A',
+                            'black-light': '#141414',
+                            'black-card': '#1A1A1A',
+                            gray: '#9CA3AF',
+                            'gray-dark': '#374151',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease forwards',
+                        'fade-in-left': 'fadeInLeft 0.8s ease forwards',
+                        'fade-in-right': 'fadeInRight 0.8s ease forwards',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'scroll-down': 'scrollDown 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-40px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(40px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(220,38,38,0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(220,38,38,0.6)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        scrollDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-8px)' },
+                            '50%': { opacity: '1', transform: 'translateY(0)' },
+                            '100%': { opacity: '0', transform: 'translateY(8px)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-dragon-black text-white font-body overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-dragon-red to-dragon-red-dark rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-dragon text-white text-lg"></i>
+                    </div>
+                    <span class="font-heading text-xl font-bold tracking-wider uppercase">
+                        <span class="text-dragon-red">Dragon</span> Warrior
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#hero"
+                        class="nav-link font-medium text-sm uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                        data-i18n="nav_home">Beranda</a>
+                    <a href="#about"
+                        class="nav-link font-medium text-sm uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                        data-i18n="nav_about">Tentang</a>
+                    <a href="#courses"
+                        class="nav-link font-medium text-sm uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                        data-i18n="nav_courses">Kelas</a>
+                    <a href="#gallery"
+                        class="nav-link font-medium text-sm uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                        data-i18n="nav_gallery">Galeri</a>
+                    <a href="#footer"
+                        class="nav-link font-medium text-sm uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                        data-i18n="nav_contact">Kontak</a>
+                </div>
+
+                <!-- Language Toggle + Mobile Menu -->
+                <div class="flex items-center gap-4">
+                    <!-- Language Switcher -->
+                    <button id="lang-toggle"
+                        class="flex items-center gap-2 px-3 py-1.5 border border-dragon-gray-dark rounded-full text-xs font-semibold uppercase tracking-wider hover:border-dragon-red hover:text-dragon-red transition-all duration-300">
+                        <i class="fas fa-globe text-dragon-red"></i>
+                        <span id="lang-label">ID</span>
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-1.5 p-2 group">
+                        <span
+                            class="block w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-dragon-red hamburger-line-1"></span>
+                        <span
+                            class="block w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-dragon-red hamburger-line-2"></span>
+                        <span
+                            class="block w-4 h-0.5 bg-white transition-all duration-300 group-hover:bg-dragon-red hamburger-line-3"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="md:hidden hidden bg-dragon-black-light/95 backdrop-blur-xl border-t border-dragon-gray-dark/20">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#hero"
+                    class="mobile-nav-link font-heading text-lg uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                    data-i18n="nav_home">Beranda</a>
+                <a href="#about"
+                    class="mobile-nav-link font-heading text-lg uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                    data-i18n="nav_about">Tentang</a>
+                <a href="#courses"
+                    class="mobile-nav-link font-heading text-lg uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                    data-i18n="nav_courses">Kelas</a>
+                <a href="#gallery"
+                    class="mobile-nav-link font-heading text-lg uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                    data-i18n="nav_gallery">Galeri</a>
+                <a href="#footer"
+                    class="mobile-nav-link font-heading text-lg uppercase tracking-widest text-dragon-gray hover:text-dragon-red transition-colors duration-300"
+                    data-i18n="nav_contact">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sections will be rendered by JS -->
+    <main>
+        <section id="hero"></section>
+        <section id="about"></section>
+        <section id="courses"></section>
+        <section id="gallery"></section>
+    </main>
+    <footer id="footer"></footer>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox"
+        class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm hidden items-center justify-center p-4 cursor-pointer">
+        <button id="lightbox-close"
+            class="absolute top-6 right-6 text-white text-3xl hover:text-dragon-red transition-colors"><i
+                class="fas fa-times"></i></button>
+        <img id="lightbox-img" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" src="" alt="">
+    </div>
+
+    <!-- Scripts (order matters) -->
+    <script src="js/lang.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

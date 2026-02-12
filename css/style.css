@@ -1,0 +1,229 @@
+/* ===== Global Styles ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #DC2626, #1E3A5F);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #EF4444, #2563EB);
+}
+
+/* ===== Selection ===== */
+::selection {
+    background: rgba(220, 38, 38, 0.4);
+    color: #fff;
+}
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ===== Hero Parallax ===== */
+.hero-bg {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+@media (max-width: 768px) {
+    .hero-bg {
+        background-attachment: scroll;
+    }
+}
+
+/* ===== Gradient Borders ===== */
+.gradient-border {
+    position: relative;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #DC2626, #1E3A5F);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* ===== Glow Effect ===== */
+.red-glow {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+.red-glow:hover {
+    box-shadow: 0 0 50px rgba(220, 38, 38, 0.4);
+}
+
+/* ===== Course Card Image ===== */
+.course-img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card:hover .course-img {
+    transform: scale(1.05);
+}
+
+/* ===== Gallery Item ===== */
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(220,38,38,0.5), rgba(30,58,95,0.5));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* ===== Lightbox ===== */
+#lightbox img {
+    animation: lightboxIn 0.3s ease;
+}
+
+@keyframes lightboxIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== Nav Active State ===== */
+.nav-link.active,
+.mobile-nav-link.active {
+    color: #DC2626 !important;
+}
+
+/* ===== Hamburger Animation ===== */
+.menu-open .hamburger-line-1 {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.menu-open .hamburger-line-2 {
+    opacity: 0;
+}
+
+.menu-open .hamburger-line-3 {
+    width: 1.5rem;
+    transform: rotate(-45deg) translate(3px, -3px);
+}
+
+/* ===== Stat Counter ===== */
+.stat-item {
+    position: relative;
+}
+
+.stat-item::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: linear-gradient(180deg, transparent, rgba(220,38,38,0.3), transparent);
+}
+
+.stat-item:last-child::after {
+    display: none;
+}
+
+/* ===== Section Divider ===== */
+.section-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #DC2626, #1E3A5F);
+    border-radius: 2px;
+}
+
+/* ===== Floating Elements ===== */
+.floating {
+    animation: floatAnim 6s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ===== Map Container ===== */
+.map-container iframe {
+    filter: grayscale(0.8) contrast(1.2) brightness(0.7);
+    transition: filter 0.5s ease;
+}
+
+.map-container:hover iframe {
+    filter: grayscale(0) contrast(1) brightness(1);
+}
